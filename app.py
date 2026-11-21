@@ -285,16 +285,17 @@ if __name__ == "__main__":
                 with gr.Row():
                     mid_file = gr.File(label=_L("Download MIDI"), min_width=80)
                     pdf_file = gr.File(label=_L("Download PDF score"), min_width=80)
+
+                with gr.Row():
                     xml_file = gr.File(label=_L("Download MusicXML"), min_width=80)
                     mxl_file = gr.File(label=_L("Download MXL"), min_width=80)
 
-                with gr.Row():
-                    abc_txt = gr.TextArea(label=_L("ABC notation"), buttons=["copy"])
-                    staff_img = gr.Image(
-                        label=_L("Staff"),
-                        type="filepath",
-                        buttons=["fullscreen", "download"],
-                    )
+                abc_txt = gr.TextArea(label=_L("ABC notation"), buttons=["copy"])
+                staff_img = gr.Image(
+                    label=_L("Staff"),
+                    type="filepath",
+                    buttons=["fullscreen", "download"],
+                )
 
         # actions
         gen1_btn.click(

@@ -1,7 +1,6 @@
 import os
 import sys
 import torch
-import shutil
 import warnings
 import subprocess
 
@@ -82,7 +81,17 @@ def _L(en_txt: str):
 
 if sys.platform.startswith("linux"):
     apkname = "MuseScore.AppImage"
-    shutil.move(os.path.realpath(f"{WEIGHTS_DIR}/{apkname}"), f"./{apkname}")
+    apk_url = (
+        "https://modelscope.cn/models/worm-holes/syncers/"
+        "resolve/master/mscore/MuseScore.AppImage"
+    )
+    if not os.path.exists(apkname):
+        import urllib.request
+
+        urllib.request.urlretrieve(
+            urllib.request.Request(apk_url, headers={"User-Agent": "Mozilla/5.0"}),
+            f"./{apkname}",
+        )
     extra_dir = "squashfs-root"
     if not os.path.exists(extra_dir):
         subprocess.run(["chmod", "+x", f"./{apkname}"])

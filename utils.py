@@ -3,6 +3,7 @@ import sys
 import torch
 import warnings
 import subprocess
+import urllib.request
 
 warnings.filterwarnings("ignore")
 
@@ -86,11 +87,13 @@ if sys.platform.startswith("linux"):
         "resolve/master/mscore/MuseScore.AppImage"
     )
     if not os.path.exists(apkname):
-        import urllib.request
+        response = urllib.request.Request(
+            apk_url,
+            headers={"User-Agent": "Mozilla/5.0"},
+        )
+        with urllib.request.urlopen(response) as r, open(apkname, "wb") as f:
+            f.write(r.read())
 
-        req = urllib.request.Request(apk_url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req) as resp, open(apkname, "wb") as f:
-            f.write(resp.read())
     extra_dir = "squashfs-root"
     if not os.path.exists(extra_dir):
         subprocess.run(["chmod", "+x", f"./{apkname}"])
